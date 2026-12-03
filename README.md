@@ -11,7 +11,7 @@ The repository contains CPU reference implementations, optimized GPU kernels, fi
 Consider a weighted undirected graph with $N$ vertices and a symmetric weight matrix $W$. The Max-Cut objective is
 
 $$
-C(x)=\sum_{i<j}W_{ij}(x_i\oplus x_j),\qquad x\in\{0,1\}^N.
+C(x)=\sum_{i\lt j}W_{ij}(x_i\oplus x_j),\qquad x\in\lbrace 0,1\rbrace^N.
 $$
 
 Using the minimization convention $H_C=-C$, the QAOA state at depth $p$ is
@@ -53,7 +53,7 @@ $$
 For a selected group $A$ of mixer masks, define their XOR closure as the binary linear subspace
 
 $$
-V_A=\operatorname{span}_{\mathbb F_2}\{m_k:k\in A\}.
+V_A=\mathrm{span}_{\mathbb F_2}\lbrace m_k:k\in A\rbrace.
 $$
 
 If the rank of the selected masks is $r$, the closure contains $2^r$ indices. Its cosets
@@ -107,7 +107,7 @@ Two GPU optimization approaches are provided, both based on the Adam optimizer.
 For a unitary operation $U(\theta)=e^{-i\theta H}$, let $\psi$ and $\lambda$ denote the forward and adjoint states immediately after that operation. In the normalized-state convention, its gradient contribution is
 
 $$
-\frac{\partial F}{\partial\theta}=2\operatorname{Im}\langle\lambda|H|\psi\rangle.
+\frac{\partial F}{\partial\theta}=2\mathrm{Im}\langle\lambda|H|\psi\rangle.
 $$
 
 The adjoint is initialized at the final state as $|\lambda\rangle=H_C|\psi\rangle$. During the reverse sweep, both states are propagated through the inverse unitary operations.
